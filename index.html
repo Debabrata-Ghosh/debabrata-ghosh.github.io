@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Debabrata Ghosh — Senior Full-Stack Developer</title>
+<meta name="description" content="Debabrata Ghosh — Senior Full-Stack Developer. Laravel, PHP, React, Vue. 8+ years shipping backend systems for remote teams.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy: #0B2137;
+    --panel: #122A44;
+    --panel-2: #16324F;
+    --line: #6FD1E0;
+    --line-dim: rgba(111,209,224,0.28);
+    --paper: #F1EFE4;
+    --paper-dim: #D9D6C7;
+    --ink: #10151B;
+    --amber: #E8A33D;
+    --ok-green: #7FBF8F;
+    --radius: 3px;
+    --display: 'Space Grotesk', sans-serif;
+    --body: 'IBM Plex Sans', sans-serif;
+    --mono: 'IBM Plex Mono', monospace;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--navy);
+    color:var(--paper);
+    font-family:var(--body);
+    line-height:1.6;
+    background-image:
+      linear-gradient(var(--line-dim) 1px, transparent 1px),
+      linear-gradient(90deg, var(--line-dim) 1px, transparent 1px);
+    background-size: 42px 42px;
+    background-attachment: fixed;
+  }
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:0.01ms !important; animation-iteration-count:1 !important; transition-duration:0.01ms !important; scroll-behavior:auto !important;}
+  }
+  a{color:inherit;}
+  .wrap{max-width:1080px; margin:0 auto; padding:0 28px;}
+  ::selection{background:var(--amber); color:var(--ink);}
+
+  /* ---------- topbar ---------- */
+  .topbar{
+    position:sticky; top:0; z-index:50;
+    background:rgba(11,33,55,0.88);
+    backdrop-filter: blur(6px);
+    border-bottom:1px solid var(--line-dim);
+  }
+  .topbar .wrap{display:flex; align-items:center; justify-content:space-between; padding-top:16px; padding-bottom:16px;}
+  .logo{font-family:var(--mono); font-size:14px; letter-spacing:0.06em; color:var(--line);}
+  .logo b{color:var(--paper);}
+  nav{display:flex; gap:28px; font-family:var(--mono); font-size:12.5px; letter-spacing:0.05em; text-transform:uppercase;}
+  nav a{text-decoration:none; color:var(--paper-dim); position:relative; padding-bottom:3px;}
+  nav a:hover{color:var(--line);}
+  @media (max-width:680px){ nav{display:none;} }
+
+  /* ---------- sheet label style used throughout ---------- */
+  .sheet-tag{
+    font-family:var(--mono); font-size:12px; letter-spacing:0.12em; text-transform:uppercase;
+    color:var(--line); display:flex; align-items:center; gap:10px; margin-bottom:18px;
+  }
+  .sheet-tag::before{content:""; width:22px; height:1px; background:var(--line);}
+
+  h1,h2,h3{font-family:var(--display); font-weight:600; letter-spacing:-0.01em;}
+
+  /* ---------- hero ---------- */
+  .hero{padding:96px 0 64px; position:relative; overflow:hidden;}
+  .hero-grid{display:grid; grid-template-columns:1.05fr 0.95fr; gap:48px; align-items:center;}
+  @media (max-width:900px){ .hero-grid{grid-template-columns:1fr;} }
+  .hero h1{font-size:clamp(2.1rem, 4.6vw, 3.4rem); line-height:1.08; color:var(--paper);}
+  .hero h1 span{color:var(--line);}
+  .hero p.lede{margin-top:20px; font-size:1.08rem; color:var(--paper-dim); max-width:52ch;}
+  .hero-meta{
+    margin-top:28px; display:flex; flex-wrap:wrap; gap:10px 22px; font-family:var(--mono); font-size:12.5px; color:var(--paper-dim);
+  }
+  .hero-meta span{display:flex; align-items:center; gap:7px;}
+  .dot{width:6px; height:6px; border-radius:50%; background:var(--ok-green); display:inline-block; box-shadow:0 0 6px var(--ok-green);}
+  .hero-cta{margin-top:34px; display:flex; gap:14px; flex-wrap:wrap;}
+  .btn{
+    font-family:var(--mono); font-size:12.5px; letter-spacing:0.06em; text-transform:uppercase;
+    padding:13px 22px; border-radius:var(--radius); text-decoration:none; display:inline-flex; align-items:center; gap:8px;
+    border:1px solid var(--line); transition:all .18s ease;
+  }
+  .btn.primary{background:var(--line); color:var(--ink); border-color:var(--line);}
+  .btn.primary:hover{background:transparent; color:var(--line);}
+  .btn.ghost{color:var(--paper); border-color:var(--paper-dim);}
+  .btn.ghost:hover{border-color:var(--line); color:var(--line);}
+
+  /* blueprint diagram */
+  .diagram-frame{
+    border:1px solid var(--line-dim); border-radius:var(--radius); background:rgba(18,42,68,0.5);
+    padding:18px; position:relative;
+  }
+  .diagram-frame::before{
+    content:"FIG. 01 — REQUEST LIFECYCLE"; position:absolute; top:-11px; left:16px; background:var(--navy);
+    padding:0 8px; font-family:var(--mono); font-size:10.5px; letter-spacing:0.1em; color:var(--line);
+  }
+  .diagram-frame svg{width:100%; height:auto; display:block;}
+  .diag-line{fill:none; stroke:var(--line); stroke-width:1.6; stroke-dasharray:6 400; stroke-dashoffset:0; opacity:0.85;}
+  .diag-line.animate{animation: draw 2.6s ease forwards;}
+  @keyframes draw{ from{stroke-dashoffset:400;} to{stroke-dashoffset:0;} }
+  .diag-node rect{fill:var(--panel-2); stroke:var(--line-dim); stroke-width:1;}
+  .diag-node text{font-family:'IBM Plex Mono', monospace; fill:var(--paper); font-size:11px;}
+  .diag-node .label-sub{fill:var(--paper-dim); font-size:9px;}
+
+  /* ---------- section shell ---------- */
+  section{padding:76px 0; border-top:1px solid var(--line-dim);}
+  .section-head{display:flex; justify-content:space-between; align-items:flex-end; gap:24px; margin-bottom:44px; flex-wrap:wrap;}
+  .section-head h2{font-size:clamp(1.5rem,3vw,2.1rem); color:var(--paper);}
+  .section-head .rev{font-family:var(--mono); font-size:11.5px; color:var(--paper-dim);}
+
+  /* ---------- capabilities (legend table) ---------- */
+  .legend{border:1px solid var(--line-dim); border-radius:var(--radius); overflow:hidden;}
+  .legend-row{display:grid; grid-template-columns:220px 1fr; border-top:1px solid var(--line-dim);}
+  .legend-row:first-child{border-top:none;}
+  @media (max-width:700px){ .legend-row{grid-template-columns:1fr;} }
+  .legend-key{
+    font-family:var(--mono); font-size:12px; letter-spacing:0.06em; text-transform:uppercase; color:var(--line);
+    padding:18px 20px; background:rgba(111,209,224,0.05); border-right:1px solid var(--line-dim);
+  }
+  @media (max-width:700px){ .legend-key{border-right:none; border-bottom:1px solid var(--line-dim);} }
+  .legend-val{padding:18px 20px; display:flex; flex-wrap:wrap; gap:8px 10px;}
+  .chip{
+    font-family:var(--mono); font-size:12px; color:var(--paper); border:1px solid var(--paper-dim);
+    border-radius:2px; padding:4px 9px; opacity:0.9;
+  }
+  .chip.core{border-color:var(--line); color:var(--line);}
+
+  /* ---------- build log (experience) ---------- */
+  .log{position:relative; padding-left:26px;}
+  .log::before{content:""; position:absolute; left:5px; top:6px; bottom:6px; width:1px; background:var(--line-dim);}
+  .log-entry{position:relative; padding-bottom:44px;}
+  .log-entry:last-child{padding-bottom:0;}
+  .log-entry::before{
+    content:""; position:absolute; left:-26px; top:5px; width:11px; height:11px; border-radius:50%;
+    background:var(--navy); border:2px solid var(--line);
+  }
+  .log-rev{font-family:var(--mono); font-size:12px; color:var(--line); letter-spacing:0.06em;}
+  .log-entry h3{font-size:1.2rem; color:var(--paper); margin-top:6px;}
+  .log-entry .role-meta{font-family:var(--mono); font-size:12px; color:var(--paper-dim); margin-top:4px;}
+  .log-entry ul{margin-top:14px; padding-left:18px; color:var(--paper-dim); font-size:0.96rem;}
+  .log-entry li{margin-bottom:7px;}
+  .log-entry li::marker{color:var(--line);}
+
+  /* ---------- projects ---------- */
+  .grid-cards{display:grid; grid-template-columns:repeat(2, 1fr); gap:20px;}
+  @media (max-width:760px){ .grid-cards{grid-template-columns:1fr;} }
+  .card{
+    border:1px solid var(--line-dim); border-radius:var(--radius); padding:24px; background:rgba(18,42,68,0.35);
+    transition: transform .18s ease, border-color .18s ease, background .18s ease; position:relative;
+  }
+  .card:hover{transform:translateY(-3px); border-color:var(--line); background:rgba(18,42,68,0.6);}
+  .card .card-id{font-family:var(--mono); font-size:11px; color:var(--paper-dim); letter-spacing:0.08em;}
+  .card h3{font-size:1.15rem; margin-top:8px; color:var(--paper);}
+  .card p{margin-top:10px; font-size:0.93rem; color:var(--paper-dim);}
+  .card .stack{margin-top:16px; display:flex; flex-wrap:wrap; gap:6px;}
+  .card .stack span{font-family:var(--mono); font-size:10.5px; color:var(--line); border:1px solid var(--line-dim); border-radius:2px; padding:2px 7px;}
+
+  /* ---------- contact ---------- */
+  .contact-block{
+    border:1px solid var(--line-dim); border-radius:var(--radius); padding:44px; background:rgba(18,42,68,0.4);
+    display:grid; grid-template-columns:1.1fr 0.9fr; gap:40px; align-items:center;
+  }
+  @media (max-width:760px){ .contact-block{grid-template-columns:1fr;} }
+  .contact-block h2{font-size:clamp(1.5rem,3.2vw,2.1rem); color:var(--paper);}
+  .contact-block p{margin-top:14px; color:var(--paper-dim); max-width:44ch;}
+  .contact-list{font-family:var(--mono); font-size:13.5px; display:flex; flex-direction:column; gap:14px;}
+  .contact-list a{text-decoration:none; display:flex; justify-content:space-between; border-bottom:1px dashed var(--line-dim); padding-bottom:10px;}
+  .contact-list a:hover{color:var(--line);}
+  .contact-list .k{color:var(--paper-dim);}
+
+  footer{padding:30px 0; text-align:center; font-family:var(--mono); font-size:11.5px; color:var(--paper-dim); border-top:1px solid var(--line-dim);}
+
+  .reveal{opacity:0; transform:translateY(14px); transition:opacity .6s ease, transform .6s ease;}
+  .reveal.in{opacity:1; transform:translateY(0);}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="wrap">
+    <div class="logo"><b>DEBABRATA GHOSH</b> // rev.2026</div>
+    <nav>
+      <a href="#systems">Systems</a>
+      <a href="#capabilities">Capabilities</a>
+      <a href="#log">Build Log</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</div>
+
+<header class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="sheet-tag">Sheet 01 / 05 — Cover</div>
+      <h1>Backend systems, <span>as&#8209;built.</span></h1>
+      <p class="lede">Senior Full-Stack Developer specializing in Laravel &amp; PHP. 8+ years designing and shipping production systems — API to database to deploy — for remote teams across the US and Europe.</p>
+      <div class="hero-meta">
+        <span><span class="dot"></span> Available for remote roles</span>
+        <span>&#9679; Khulna, Bangladesh (GMT+6)</span>
+        <span>&#9679; 8+ yrs experience</span>
+      </div>
+      <div class="hero-cta">
+        <a class="btn primary" href="#systems">View selected systems</a>
+        <a class="btn ghost" href="mailto:debabrata.ghosh.portfolio@gmail.com">Get in touch</a>
+      </div>
+    </div>
+
+    <div class="diagram-frame">
+      <svg viewBox="0 0 460 340" xmlns="http://www.w3.org/2000/svg" aria-label="Diagram of a typical request lifecycle through client, Laravel API, cache, database, queue and websocket layer">
+        <g class="diag-node"><rect x="16" y="18" width="130" height="42" rx="2"/><text x="26" y="36">CLIENT</text><text class="label-sub" x="26" y="50">React / Vue</text></g>
+        <g class="diag-node"><rect x="165" y="150" width="130" height="42" rx="2"/><text x="175" y="168">LARAVEL API</text><text class="label-sub" x="175" y="182">Sanctum · Queues</text></g>
+        <g class="diag-node"><rect x="314" y="18" width="130" height="42" rx="2"/><text x="324" y="36">MySQL / PG</text><text class="label-sub" x="324" y="50">Primary store</text></g>
+        <g class="diag-node"><rect x="314" y="90" width="130" height="42" rx="2"/><text x="324" y="108">REDIS</text><text class="label-sub" x="324" y="122">Cache layer</text></g>
+        <g class="diag-node"><rect x="314" y="230" width="130" height="42" rx="2"/><text x="324" y="248">QUEUE WORKER</text><text class="label-sub" x="324" y="262">Async jobs</text></g>
+        <g class="diag-node"><rect x="16" y="230" width="130" height="42" rx="2"/><text x="26" y="248">WEBSOCKET</text><text class="label-sub" x="26" y="262">Reverb / realtime</text></g>
+
+        <path class="diag-line animate" d="M146 39 H 380 V 18" />
+        <path class="diag-line animate" d="M81 60 V 150" />
+        <path class="diag-line animate" d="M295 171 H 314 V 111" />
+        <path class="diag-line animate" d="M295 180 H 314 V 251" />
+        <path class="diag-line animate" d="M165 180 H 81 V 230" />
+      </svg>
+    </div>
+  </div>
+</header>
+
+<section id="capabilities">
+  <div class="wrap">
+    <div class="sheet-tag">Sheet 02 / 05 — Capabilities</div>
+    <div class="section-head">
+      <h2>Stack &amp; capability legend</h2>
+      <div class="rev">Highlighted chips = daily-driver / core</div>
+    </div>
+    <div class="legend">
+      <div class="legend-row">
+        <div class="legend-key">Back-End</div>
+        <div class="legend-val">
+          <span class="chip core">PHP</span><span class="chip core">Laravel</span><span class="chip">Eloquent ORM</span>
+          <span class="chip">Queues</span><span class="chip">WebSockets / Reverb</span><span class="chip">Sanctum</span>
+          <span class="chip">Passport</span><span class="chip">CodeIgniter</span><span class="chip">Node.js</span><span class="chip">Django</span>
+        </div>
+      </div>
+      <div class="legend-row">
+        <div class="legend-key">Database &amp; Caching</div>
+        <div class="legend-val">
+          <span class="chip core">MySQL</span><span class="chip core">PostgreSQL</span><span class="chip">SQLite</span><span class="chip core">Redis</span>
+        </div>
+      </div>
+      <div class="legend-row">
+        <div class="legend-key">APIs &amp; Integrations</div>
+        <div class="legend-val">
+          <span class="chip core">REST APIs</span><span class="chip">OAuth</span><span class="chip">JWT</span><span class="chip">SMS Gateways</span>
+          <span class="chip">Stripe</span><span class="chip">PayPal</span><span class="chip">Paystack</span><span class="chip">Printful</span>
+          <span class="chip">WooCommerce</span><span class="chip">OpenAI API</span>
+        </div>
+      </div>
+      <div class="legend-row">
+        <div class="legend-key">Front-End</div>
+        <div class="legend-val">
+          <span class="chip">React.js</span><span class="chip">Vue.js</span><span class="chip">JavaScript (ES6+)</span><span class="chip">HTML5</span><span class="chip">CSS3</span>
+        </div>
+      </div>
+      <div class="legend-row">
+        <div class="legend-key">DevOps &amp; Cloud</div>
+        <div class="legend-val">
+          <span class="chip core">Linux</span><span class="chip">VPS</span><span class="chip">Plesk</span><span class="chip">Nginx</span>
+          <span class="chip">Apache</span><span class="chip">AWS</span><span class="chip">DigitalOcean</span><span class="chip">Heroku</span><span class="chip">Hostinger</span>
+        </div>
+      </div>
+      <div class="legend-row">
+        <div class="legend-key">Tools</div>
+        <div class="legend-val"><span class="chip">Git</span><span class="chip">Jira</span><span class="chip">Trello</span><span class="chip">Taiga</span></div>
+      </div>
+      <div class="legend-row">
+        <div class="legend-key">Additional</div>
+        <div class="legend-val"><span class="chip">WebXR</span><span class="chip">Blender</span><span class="chip">USDZ / GLB pipeline</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="log">
+  <div class="wrap">
+    <div class="sheet-tag">Sheet 03 / 05 — Build Log</div>
+    <div class="section-head">
+      <h2>Revision history</h2>
+      <div class="rev">2017 &rarr; present</div>
+    </div>
+    <div class="log">
+      <div class="log-entry reveal">
+        <div class="log-rev">REV 4.0 &mdash; JUL 2024 &rarr; PRESENT</div>
+        <h3>Software Engineer, Art.Africa (England, Remote)</h3>
+        <div class="role-meta">Laravel · WordPress · Printful · Stripe · Paystack · Node.js</div>
+        <ul>
+          <li>Built and maintained Laravel backend services; led complex WordPress plugin customization for client-specific requirements.</li>
+          <li>Integrated Printful for automated fulfillment and shipped Stripe / Paystack payments via REST APIs.</li>
+          <li>Own deployment and server management across all live production environments; added unit tests for reliability.</li>
+          <li>Contributed to a Node.js project-management platform alongside core Laravel work.</li>
+        </ul>
+      </div>
+      <div class="log-entry reveal">
+        <div class="log-rev">REV 3.0 &mdash; JAN 2020 &rarr; JUN 2024</div>
+        <h3>Software Engineer, PerfectEdge Tech Ltd (England, Remote)</h3>
+        <div class="role-meta">Laravel · CodeIgniter · REST APIs · Cloud Ops</div>
+        <ul>
+          <li>Led backend and full-stack development across scalable news portals and a vehicle marketplace platform.</li>
+          <li>Built job-portal and social-media backend REST APIs consumed by both web and mobile clients.</li>
+          <li>Managed cloud servers, deployment pipelines, SSL, and domain configuration for production systems.</li>
+          <li>Integrated PayPal, Stripe, and Paystack; collaborated cross-team on REST API design.</li>
+        </ul>
+      </div>
+      <div class="log-entry reveal">
+        <div class="log-rev">REV 2.0 &mdash; JUL 2017 &rarr; DEC 2019</div>
+        <h3>Software Engineer, Itech Soft Solutions (Bangladesh, On-Site)</h3>
+        <div class="role-meta">Laravel · React · WebSockets · Django</div>
+        <ul>
+          <li>Built and deployed a crypto wallet system and a real-time trading platform (Laravel + React) using WebSocket connections and Laravel queues.</li>
+          <li>Delivered high-performance Laravel REST APIs for mobile apps spanning ride-sharing, e-commerce, and enterprise services.</li>
+          <li>Developed a Django-based school management system and a healthcare/education appointment scheduling platform.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="systems">
+  <div class="wrap">
+    <div class="sheet-tag">Sheet 04 / 05 — Selected Systems</div>
+    <div class="section-head">
+      <h2>Selected systems shipped</h2>
+      <div class="rev">Client &amp; product work — code under NDA, described by architecture &amp; role</div>
+    </div>
+    <div class="grid-cards">
+      <div class="card reveal">
+        <div class="card-id">SYS-01</div>
+        <h3>Crypto Wallet &amp; Real-Time Trading Platform</h3>
+        <p>Secure wallet and live trading system with WebSocket price feeds and queue-driven order processing.</p>
+        <div class="stack"><span>Laravel</span><span>React</span><span>WebSockets</span><span>Queues</span></div>
+      </div>
+      <div class="card reveal">
+        <div class="card-id">SYS-02</div>
+        <h3>WasteSafer — B2B/B2C Waste Marketplace</h3>
+        <p>API and admin backend for a textile/waste-materials marketplace, with realtime updates via Reverb.</p>
+        <div class="stack"><span>Laravel 12</span><span>Reverb</span><span>Sanctum</span></div>
+      </div>
+      <div class="card reveal">
+        <div class="card-id">SYS-03</div>
+        <h3>Parkar — Parking Management Platform</h3>
+        <p>Filament-based admin for managing parking operations with Google Maps integration for spatial data.</p>
+        <div class="stack"><span>Laravel</span><span>Filament 4</span><span>Maps API</span></div>
+      </div>
+      <div class="card reveal">
+        <div class="card-id">SYS-04</div>
+        <h3>Eatsy — Food Delivery Admin</h3>
+        <p>Admin backend for a food-delivery product with realtime order flow and token-based auth.</p>
+        <div class="stack"><span>Laravel 11</span><span>Reverb</span><span>Sanctum</span></div>
+      </div>
+      <div class="card reveal">
+        <div class="card-id">SYS-05</div>
+        <h3>News Aggregation System</h3>
+        <p>REST API-driven scraping and aggregation pipeline with queued, horizon-monitored background jobs.</p>
+        <div class="stack"><span>Laravel 12</span><span>Horizon</span><span>REST API</span></div>
+      </div>
+      <div class="card reveal">
+        <div class="card-id">SYS-06</div>
+        <h3>AI Multi-Agent Orchestration Platform</h3>
+        <p>Backend for coordinating multiple LLM agents on shared workflows, including a chatbot layer with real-time sentiment analysis via the OpenAI API.</p>
+        <div class="stack"><span>Python</span><span>OpenAI API</span><span>Realtime</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <div class="sheet-tag">Sheet 05 / 05 — Contact</div>
+    <div class="contact-block">
+      <div>
+        <h2>Let's build the next system.</h2>
+        <p>Open to remote backend and full-stack roles with US &amp; European teams. Usually replies within a day.</p>
+      </div>
+      <div class="contact-list">
+        <a href="mailto:debabrata.ghosh.portfolio@gmail.com"><span class="k">Email</span><span>debabrata.ghosh.portfolio@gmail.com</span></a>
+        <a href="tel:+8801736424938"><span class="k">Phone</span><span>+880 1736 424938</span></a>
+        <a href="https://github.com/Debabrata-Ghosh" target="_blank" rel="noopener"><span class="k">GitHub</span><span>@Debabrata-Ghosh</span></a>
+        <a href="#"><span class="k">Location</span><span>Khulna, Bangladesh</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  &copy; 2026 Debabrata Ghosh &mdash; built &amp; deployed via GitHub Pages
+</footer>
+
+<script>
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, {threshold:0.15});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+
+</body>
+</html>
